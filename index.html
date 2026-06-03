@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>100 IDEAS FUTURE LAB | Investment Catalog of Intellectual Property</title>
+  <!-- Google Fonts & Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Space+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at 15% 20%, #0A0E1A, #02040C);
+      font-family: 'Inter', sans-serif;
+      color: #F1F3F9;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    /* Glassmorphism + animations */
+    .glass-card {
+      background: rgba(18, 24, 40, 0.65);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(79, 70, 229, 0.3);
+      border-radius: 32px;
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(105deg, #4F46E5, #7C3AED);
+      border: none;
+      padding: 0.8rem 1.8rem;
+      border-radius: 40px;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 4px 14px rgba(79,70,229,0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(79,70,229,0.5);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #4F46E5;
+      padding: 0.7rem 1.6rem;
+      border-radius: 40px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-outline:hover {
+      background: rgba(79,70,229,0.2);
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 2rem;
+      flex-wrap: wrap;
+      background: rgba(5, 8, 20, 0.7);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #2D3348;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #FFF, #A78BFA);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+    }
+    .lang-switch {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .lang-btn {
+      background: none;
+      border: none;
+      color: #B9C0E0;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0.3rem 0.7rem;
+      border-radius: 30px;
+      transition: 0.2s;
+    }
+    .lang-btn.active {
+      background: #4F46E5;
+      color: white;
+    }
+
+    /* hero */
+    .hero {
+      text-align: center;
+      padding: 4rem 0 2rem;
+    }
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #FFFFFF, #C084FC);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .stats-badge {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+    }
+    .stat-item {
+      background: rgba(255,255,255,0.05);
+      padding: 0.6rem 1.4rem;
+      border-radius: 60px;
+      font-family: 'Space Mono', monospace;
+    }
+
+    /* filters + search */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin: 2rem 0 1rem;
+    }
+    .cat-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+    .cat-chip {
+      background: #1E243C;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .cat-chip.active, .cat-chip:hover {
+      background: #4F46E5;
+      box-shadow: 0 0 6px #818CF8;
+    }
+    .search-input {
+      background: #11172B;
+      border: 1px solid #2D3348;
+      border-radius: 40px;
+      padding: 0.6rem 1rem;
+      color: white;
+      width: 260px;
+    }
+    .sort-select {
+      background: #11172B;
+      border: 1px solid #2D3348;
+      padding: 0.6rem 1rem;
+      border-radius: 30px;
+      color: white;
+    }
+
+    /* --- CAROUSEL STRUCTURE --- */
+    .category-row {
+      margin-bottom: 3.5rem;
+    }
+    .category-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 1.2rem;
+      padding: 0 0.5rem;
+    }
+    .category-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #A78BFA, #F1F3F9);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .carousel-track {
+      display: flex;
+      gap: 1.5rem;
+      overflow-x: auto;
+      padding: 0.5rem 0.5rem 1.5rem 0.5rem;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      /* Hide scrollbar for cleaner look, but allow functionality */
+      scrollbar-width: thin;
+      scrollbar-color: rgba(79, 70, 229, 0.5) rgba(255, 255, 255, 0.05);
+    }
+    .carousel-track::-webkit-scrollbar {
+      height: 6px;
+    }
+    .carousel-track::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 10px;
+    }
+    .carousel-track::-webkit-scrollbar-thumb {
+      background: rgba(79, 70, 229, 0.3);
+      border-radius: 10px;
+    }
+    .carousel-track::-webkit-scrollbar-thumb:hover {
+      background: rgba(79, 70, 229, 0.6);
+    }
+
+    /* idea tile adjusted for carousel */
+    .idea-tile {
+      background: rgba(20, 26, 45, 0.7);
+      backdrop-filter: blur(8px);
+      border-radius: 28px;
+      padding: 1.3rem;
+      border: 1px solid #2E3552;
+      transition: 0.2s;
+      cursor: pointer;
+      position: relative;
+      /* Fixed width for carousel items */
+      flex: 0 0 320px;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+    }
+    .idea-tile:hover {
+      transform: translateY(-6px);
+      border-color: #818CF8;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    .fav-icon {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      font-size: 1.3rem;
+      color: #6B7280;
+      cursor: pointer;
+      z-index: 5;
+    }
+    .fav-icon.active {
+      color: #F59E0B;
+    }
+    .category-tag {
+      font-size: 0.7rem;
+      background: rgba(79,70,229,0.3);
+      display: inline-block;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      margin-bottom: 0.7rem;
+      align-self: flex-start;
+    }
+    .idea-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 0.5rem 0;
+      line-height: 1.3;
+    }
+    .idea-desc {
+      font-size: 0.85rem; 
+      color: #B9C0E0;
+      flex-grow: 1; /* Pushes bottom elements down */
+      margin-bottom: 1rem;
+    }
+    .confidence-meter {
+      margin: 0.8rem 0;
+    }
+    .bar-bg {
+      background: #2D3348;
+      height: 5px;
+      border-radius: 8px;
+    }
+    .bar-fill {
+      background: linear-gradient(90deg, #4F46E5, #A78BFA);
+      height: 5px;
+      border-radius: 8px;
+      width: 0%;
+    }
+    .tile-footer {
+      display: flex; 
+      justify-content: space-between; 
+      font-size: 0.85rem;
+      margin-top: auto;
+    }
+
+    /* side panel */
+    .side-panel {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 100%;
+      max-width: 550px;
+      height: 100vh;
+      background: #0D1122;
+      backdrop-filter: blur(20px);
+      box-shadow: -5px 0 30px rgba(0,0,0,0.8);
+      z-index: 1000;
+      transition: right 0.3s ease;
+      overflow-y: auto;
+      border-left: 1px solid #4F46E5;
+    }
+    .side-panel.open {
+      right: 0;
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      padding: 1.5rem;
+      border-bottom: 1px solid #2D3348;
+    }
+    .tabs {
+      display: flex;
+      gap: 1rem;
+      padding: 0 1.5rem;
+      border-bottom: 1px solid #2D3348;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      color: #9CA3AF;
+      padding: 0.8rem 0;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      color: #A78BFA;
+      border-bottom: 2px solid #A78BFA;
+    }
+    .tab-content {
+      padding: 1.5rem;
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+
+    /* dashboard */
+    .dashboard {
+      background: rgba(12, 18, 32, 0.7);
+      border-radius: 28px;
+      padding: 1.5rem;
+      margin: 2rem 0;
+    }
+    .stats-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      justify-content: space-between;
+    }
+    .stat-card {
+      background: #131B2F;
+      border-radius: 24px;
+      padding: 1rem;
+      flex: 1;
+      min-width: 140px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid #1F2438;
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 760px) {
+      .container { padding: 0 1rem; }
+      .hero h1 { font-size: 2rem; }
+      .idea-tile {
+        flex: 0 0 85vw; /* Almost full width on mobile, showing a peek of the next card */
+        max-width: 320px;
+      }
+      .filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .search-input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">100 IDEAS <span style="font-weight:400">FUTURE LAB</span></div>
+  <div class="lang-switch">
+    <button class="lang-btn" data-lang="en">EN</button>
+    <button class="lang-btn" data-lang="ua">UA</button>
+  </div>
+</header>
+
+<div class="container">
+  <div class="hero">
+    <h1 id="heroTitle">100 Business Ideas for the Next Decade</h1>
+    <p id="heroSub" style="max-width: 700px; margin: 1rem auto;">Collection of high-potential concepts in AI, sustainability, digital economy, health & creative industries. Full explainability — Knowledge → Decision → Outcome.</p>
+    <div class="stats-badge">
+      <div class="stat-item"><i class="fas fa-lightbulb"></i> <span id="statCount">100</span> <span data-i18n="concepts">concepts</span></div>
+      <div class="stat-item"><i class="fas fa-chart-line"></i> <span data-i18n="industries">5 industries</span></div>
+      <div class="stat-item"><i class="fas fa-check-circle"></i> <span data-i18n="provenance">Full provenance</span></div>
+    </div>
+    <div style="display: flex; gap: 1rem; justify-content: center;">
+      <button class="btn-primary" id="exploreBtn">Explore ideas →</button>
+      <button class="btn-outline" id="requestBtn">Request pitchbook</button>
+    </div>
+  </div>
+
+  <!-- Categories quick -->
+  <div class="cat-filters" id="quickCats" style="justify-content: center; margin-bottom: 2rem;"></div>
+
+  <!-- Filter bar -->
+  <div class="filter-bar">
+    <div class="cat-filters" id="filterChips"></div>
+    <div style="display: flex; gap: 0.6rem;">
+      <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search ideas...">
+      <select id="sortSelect" class="sort-select">
+        <option value="default" data-i18n="sortDef">Sort by</option>
+        <option value="title" data-i18n="sortTitle">Title A-Z</option>
+        <option value="confidence" data-i18n="sortConf">Confidence ↑</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Ideas container (Carousels) -->
+  <div id="ideasContainer" style="margin: 2rem 0;"></div>
+
+  <!-- Analytics dashboard -->
+  <div class="dashboard" id="dashboardSection">
+    <h3><i class="fas fa-chart-simple"></i> <span data-i18n="analytics">Analytics Dashboard</span></h3>
+    <div class="stats-grid" id="analyticsStats"></div>
+    <div id="categoryChart" style="margin-top: 1.5rem;"></div>
+  </div>
+
+  <!-- About section -->
+  <div class="glass-card" style="padding: 2rem; margin: 2rem 0;">
+    <h3><i class="fas fa-microchip"></i> <span data-i18n="methodology">Methodology: Explainable Innovation (EP-OSA)</span></h3>
+    <p id="methodText">Every idea in this catalog is accompanied by a full provenance chain: KNOWLEDGE (sources, trends, patents), DECISION (selection logic, alternatives), OUTCOME (validation, pilots, KPIs). Transparent investment-grade IP showcase.</p>
+    <p style="margin-top: 1rem;"><i class="fas fa-dna"></i> <span id="methodTextSub">Knowledge → Decision → Outcome — complete audit trail for investors, accelerators, and partners.</span></p>
+  </div>
+
+  <!-- Contacts -->
+  <div style="background: #0B1020; border-radius: 28px; padding: 2rem; text-align: center;">
+    <h4 data-i18n="partnerReq">Request partnership or license</h4>
+    <div style="display: flex; gap: 1.5rem; justify-content: center; margin: 1rem 0;">
+      <i class="fab fa-linkedin" style="cursor:pointer; font-size:1.2rem;"></i> 
+      <i class="fab fa-telegram" style="cursor:pointer; font-size:1.2rem;"></i> 
+      <i class="fas fa-envelope" style="cursor:pointer; font-size:1.2rem;"></i>
+    </div>
+    <button class="btn-outline" id="contactBtn" data-i18n="getInTouch">Get in touch →</button>
+  </div>
+</div>
+
+<footer>
+  <span data-i18n="footerText">© 2025 100 IDEAS FUTURE LAB — Investment ready IP catalog. Full explainability framework.</span>
+</footer>
+
+<!-- Side panel -->
+<div id="sidePanel" class="side-panel">
+  <div class="panel-header">
+    <h3 id="panelTitle"></h3>
+    <i class="fas fa-times" id="closePanel" style="font-size: 1.8rem; cursor: pointer; color: #9CA3AF;"></i>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="overview" data-i18n="tabOverview">Overview</button>
+    <button class="tab-btn" data-tab="market" data-i18n="tabMarket">Market potential</button>
+    <button class="tab-btn" data-tab="provenance" data-i18n="tabProv">Provenance</button>
+  </div>
+  <div id="tabOverview" class="tab-content active"></div>
+  <div id="tabMarket" class="tab-content"></div>
+  <div id="tabProvenance" class="tab-content"></div>
+</div>
+
+<script>
+  // ----------------------------- DATA GENERATION -----------------------------
+  const categories = [
+    { id: 'tech', name_en: 'Technology & AI', name_ua: 'Технології та ШІ', icon: 'fa-robot' },
+    { id: 'eco', name_en: 'Eco & Sustainability', name_ua: 'Еко та сталість', icon: 'fa-leaf' },
+    { id: 'health', name_en: 'Health & Wellbeing', name_ua: 'Здоров’я та благополуччя', icon: 'fa-heartbeat' },
+    { id: 'creative', name_en: 'Creative Industries', name_ua: 'Креативні індустрії', icon: 'fa-palette' },
+    { id: 'social', name_en: 'Social Impact', name_ua: 'Соціальний вплив', icon: 'fa-users' }
+  ];
+
+  function generateIdeas() {
+    const titles_en = [
+      "Neural Learning Optimizer", "Green Blockchain Protocol", "AI Mental Health Companion", "Immersive VR Training", "Circular Fashion Marketplace",
+      "Smart Grid for Microgrids", "TeleRehab Platform", "Generative AI for Indie Games", "Urban Carbon Capture Drones", "EdTech for Digital Inclusion",
+      "Decentralized Identity Wallet", "Biodegradable Sensors", "Precision Fermentation Hub", "NFT Ticketing Ecosystem", "Ocean Plastic Collectors",
+      "AI Legal Assistant", "Vertical Hydroponic Tower", "Telemedicine 2.0", "Metaverse Gallery", "Social Housing Coin",
+      "Carbon-Neutral Logistics", "Voice-Activated Business Analytics", "Emotion AI for HR", "Waste-to-Energy MicroPlant", "Remote Patient Monitoring",
+      "AR Interactive Textbooks", "Community Solar Platforms", "Bionic Prosthetics Marketplace", "AI-driven Recruitment Fairness", "Microplastic Filter for Laundry"
+    ];
+    const desc_en = [
+      "Adaptive learning using real-time neural feedback.", "Carbon credit tokenization with proof-of-impact.", "24/7 AI therapist with crisis detection.", "Immersive simulations for high-risk jobs.", "Second-hand luxury verified by AI.",
+      "Decentralized energy trading for communities.", "Physiotherapy via motion tracking.", "Procedural content generation for indie developers.", "Drones planting and monitoring urban forests.", "Affordable internet access solutions for remote areas.",
+      "Self-sovereign identity on blockchain.", "Edible sensors for freshness tracking.", "Lab-grown meat infrastructure platform.", "Fraud-proof NFT event tickets.", "Autonomous skimmers for ocean cleanup.",
+      "Contract review and generation for SMEs.", "Soil-less agriculture in abandoned buildings.", "Cross-border doctor consultations via satellite.", "Digital twin for art exhibitions.", "Tokenized micro-donations for affordable housing.",
+      "AI route optimization for last-mile delivery.", "Voice command for KPI dashboards.", "Team sentiment analysis and retention tools.", "Modular biogas from food waste.", "Wearable ECG patch with cloud analytics.",
+      "AR textbooks with interactive 3D models.", "Crowdfunded solar for low-income blocks.", "3D-printed affordable bionic arms.", "Blind recruitment matching using skills-only.", "Lint filter + microplastic collection system."
+    ];
+    let ideas = [];
+    for (let i = 0; i < 100; i++) {
+      const cat = categories[i % categories.length];
+      const tIdx = i % titles_en.length;
+      const title_en = titles_en[tIdx] + (i > 50 ? " 2.0" : "");
+      const desc_en_txt = desc_en[tIdx % desc_en.length] + (i % 3 === 0 ? " High scalability." : "");
+      const confidence = 55 + Math.floor(Math.random() * 40);
+      const marketPotential = ["Low", "Medium", "High"][Math.floor(Math.random() * 3)];
+      const status = ["MVP", "Pilot", "Pre-seed", "Licensing ready"][Math.floor(Math.random() * 4)];
+      
+      let title_ua = title_en.replace("Neural", "Нейро").replace("Green", "Зелений").replace("AI", "ШІ").replace("Smart", "Розумний").replace("Decentralized", "Децентралізований").replace("Generative", "Генеративний").replace("Immersive", "Імерсивний");
+      let desc_ua = desc_en_txt.replace("adaptive learning", "адаптивне навчання").replace("carbon credit", "вуглецеві кредити").replace("therapist", "терапевт").replace("simulations", "симуляції");
+      if(!title_ua) title_ua = title_en + " (укр)";
+      
+      ideas.push({
+        id: i,
+        title_en, title_ua,
+        desc_en: desc_en_txt, desc_ua: desc_ua,
+        category: cat.id,
+        confidence,
+        marketPotential,
+        status,
+        knowledge_en: `Based on 15+ market reports & patents (Observed). Trend analysis from Gartner/Forrester.`,
+        knowledge_ua: `Засновано на 15+ звітах та патентах. Аналіз трендів Gartner/Forrester.`,
+        decision_en: `Selected for high scalability + alignment with UN SDG goals. Alternatives: 2 other ideas filtered.`,
+        decision_ua: `Вибір через масштабованість та цілі сталого розвитку.`,
+        outcome_en: `Prototype tested with 200+ users; pilot incoming Q3.`,
+        outcome_ua: `Прототип протестовано 200+ користувачами; пілот у Q3.`
+      });
+    }
+    return ideas;
+  }
+
+  // ----------------------------- STATE -----------------------------
+  let ideas = generateIdeas();
+  let currentLang = 'en';
+  let currentFilter = 'all';
+  let searchQuery = '';
+  let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+  let currentSort = 'default';
+  let selectedIdea = null;
+
+  // ----------------------------- I18N -----------------------------
+  const translations = {
+    en: { 
+      heroTitle:"100 Business Ideas for the Next Decade", 
+      heroSub:"Collection of high-potential concepts in AI, sustainability, digital economy, health & creative industries. Full explainability — Knowledge → Decision → Outcome.", 
+      explore:"Explore ideas →", 
+      requestBtn:"Request pitchbook", 
+      analytics:"Analytics Dashboard", 
+      methodology:"Methodology: Explainable Innovation (EP-OSA)",
+      concepts: "concepts",
+      industries: "5 industries",
+      provenance: "Full provenance",
+      sortDef: "Sort by", sortTitle: "Title A-Z", sortConf: "Confidence ↑",
+      partnerReq: "Request partnership or license", getInTouch: "Get in touch →",
+      footerText: "© 2025 100 IDEAS FUTURE LAB — Investment ready IP catalog. Full explainability framework.",
+      tabOverview: "Overview", tabMarket: "Market potential", tabProv: "Provenance",
+      conf: "Confidence", details: "Details →", count: "ideas", search: "🔍 Search ideas..."
+    },
+    ua: { 
+      heroTitle:"100 бізнес-ідей наступного десятиліття", 
+      heroSub:"Колекція концепцій високого потенціалу в сферах ШІ, сталості, цифрової економіки, здоров'я та креативу. Повна пояснюваність — ЗНАННЯ → РІШЕННЯ → РЕЗУЛЬТАТ.", 
+      explore:"Дослідити ідеї →", 
+      requestBtn:"Запит презентації", 
+      analytics:"Аналітична панель", 
+      methodology:"Методологія: пояснювальні інновації (EP-OSA)",
+      concepts: "концепцій",
+      industries: "5 індустрій",
+      provenance: "Повний родовід",
+      sortDef: "Сортувати за", sortTitle: "Назва А-Я", sortConf: "Впевненість ↑",
+      partnerReq: "Запит на партнерство або ліцензію", getInTouch: "Зв'язатися →",
+      footerText: "© 2025 100 IDEAS FUTURE LAB — Інвестиційний каталог ІВ. Повна система пояснюваності.",
+      tabOverview: "Огляд", tabMarket: "Потенціал ринку", tabProv: "Походження (Provenance)",
+      conf: "Впевненість", details: "Деталі →", count: "ідей", search: "🔍 Пошук ідей..."
+    }
+  };
+
+  function updateUIstrings() {
+    const t = translations[currentLang];
+    document.getElementById('heroTitle').innerText = t.heroTitle;
+    document.getElementById('heroSub').innerText = t.heroSub;
+    document.getElementById('exploreBtn').innerText = t.explore;
+    document.getElementById('requestBtn').innerText = t.requestBtn;
+    
+    // update data-i18n attributes
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if(t[key]) el.innerText = t[key];
+    });
+
+    document.getElementById('searchInput').placeholder = t.search;
+
+    document.getElementById('methodText').innerText = currentLang === 'en' ? 
+      "Every idea in this catalog is accompanied by a full provenance chain: KNOWLEDGE (sources, trends, patents), DECISION (selection logic, alternatives), OUTCOME (validation, pilots, KPIs). Transparent investment-grade IP showcase." :
+      "Кожна ідея в цьому каталозі супроводжується повним ланцюжком пояснюваності: ЗНАННЯ (джерела, тренди, патенти), РІШЕННЯ (логіка відбору), РЕЗУЛЬТАТ (валідація, пілоти).";
+    document.getElementById('methodTextSub').innerText = currentLang === 'en' ?
+      "Knowledge → Decision → Outcome — complete audit trail for investors, accelerators, and partners." :
+      "Знання → Рішення → Результат — повний аудиторський слід для інвесторів та партнерів.";
+      
+    renderFilters();
+    renderCarousels();
+    renderDashboard();
+  }
+
+  // ----------------------------- RENDER LOGIC -----------------------------
+  function renderFilters() {
+    const container = document.getElementById('filterChips');
+    const cats = categories.map(c => ({ id: c.id, name: currentLang === 'en' ? c.name_en : c.name_ua }));
+    container.innerHTML = `<div class="cat-chip ${currentFilter === 'all' ? 'active' : ''}" data-cat="all">${currentLang === 'en' ? 'All' : 'Всі'}</div>` +
+      cats.map(c => `<div class="cat-chip ${currentFilter === c.id ? 'active' : ''}" data-cat="${c.id}">${c.name}</div>`).join('');
+    
+    document.querySelectorAll('#filterChips .cat-chip').forEach(el => {
+      el.addEventListener('click', () => {
+        currentFilter = el.getAttribute('data-cat');
+        renderFilters();
+        renderCarousels();
+      });
+    });
+
+    const quickDiv = document.getElementById('quickCats');
+    quickDiv.innerHTML = cats.slice(0,5).map(c => `<div class="cat-chip" data-cat="${c.id}">${c.name}</div>`).join('');
+    quickDiv.querySelectorAll('.cat-chip').forEach(el => {
+      el.addEventListener('click', () => { 
+        currentFilter = el.getAttribute('data-cat'); 
+        renderFilters(); 
+        renderCarousels(); 
+        document.getElementById('ideasContainer').scrollIntoView({behavior:'smooth'});
+      });
+    });
+  }
+
+  function getFilteredSorted() {
+    let filtered = ideas.filter(idea => {
+      const matchCat = currentFilter === 'all' || idea.category === currentFilter;
+      const titleField = currentLang === 'en' ? idea.title_en : idea.title_ua;
+      const descField = currentLang === 'en' ? idea.desc_en : idea.desc_ua;
+      const matchSearch = titleField.toLowerCase().includes(searchQuery) || descField.toLowerCase().includes(searchQuery);
+      return matchCat && matchSearch;
+    });
+    if (currentSort === 'title') filtered.sort((a,b) => (currentLang === 'en' ? a.title_en : a.title_ua).localeCompare(currentLang === 'en' ? b.title_en : b.title_ua));
+    if (currentSort === 'confidence') filtered.sort((a,b) => b.confidence - a.confidence); // Highest confidence first
+    return filtered;
+  }
+
+  // Render function modified to output carousels by category
+  function renderCarousels() {
+    const filtered = getFilteredSorted();
+    const container = document.getElementById('ideasContainer');
+    
+    if(filtered.length === 0) { 
+      container.innerHTML = `<div style="text-align:center; padding: 4rem 0; color: #9CA3AF;">✨ ${currentLang === 'en' ? 'No ideas found matching your criteria.' : 'Не знайдено ідей за вашим запитом.'} ✨</div>`; 
+      return; 
+    }
+
+    let html = '';
+    const t = translations[currentLang];
+
+    categories.forEach(cat => {
+      // If a specific category filter is applied, skip other categories
+      if (currentFilter !== 'all' && currentFilter !== cat.id) return;
+
+      const catIdeas = filtered.filter(idea => idea.category === cat.id);
+      
+      if (catIdeas.length > 0) {
+        const catName = currentLang === 'en' ? cat.name_en : cat.name_ua;
+
+        html += `
+          <div class="category-row">
+            <div class="category-header">
+              <h2 class="category-title"><i class="fas ${cat.icon}"></i> ${catName}</h2>
+              <span style="color:#6B7280; font-size:0.95rem; font-weight:500;">${catIdeas.length} ${t.count}</span>
+            </div>
+            <div class="carousel-track">
+        `;
+
+        html += catIdeas.map(idea => {
+          const title = currentLang === 'en' ? idea.title_en : idea.title_ua;
+          const desc = currentLang === 'en' ? idea.desc_en : idea.desc_ua;
+          const isFav = favorites.includes(idea.id);
+          
+          return `
+            <div class="idea-tile" data-id="${idea.id}">
+              <div class="fav-icon ${isFav ? 'active' : ''}" data-id="${idea.id}">
+                <i class="fa-${isFav ? 'solid' : 'regular'} fa-star"></i>
+              </div>
+              <span class="category-tag">${catName}</span>
+              <div class="idea-title">${escapeHtml(title)}</div>
+              <div class="idea-desc">${escapeHtml(desc.substring(0, 100))}...</div>
+              
+              <div class="confidence-meter">
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem;">
+                  <span>${t.conf}</span>
+                  <span style="font-weight:600; color:#A78BFA;">${idea.confidence}%</span>
+                </div>
+                <div class="bar-bg"><div class="bar-fill" style="width: ${idea.confidence}%;"></div></div>
+              </div>
+              
+              <div class="tile-footer">
+                <span>📊 ${idea.marketPotential}</span>
+                <span>⚙️ ${idea.status}</span>
+              </div>
+              
+              <button class="btn-outline" style="margin-top: 1.2rem; width:100%; padding:0.5rem 1rem; font-size:0.9rem;" data-view="${idea.id}">
+                ${t.details}
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        html += `
+            </div>
+          </div>
+        `;
+      }
+    });
+
+    container.innerHTML = html;
+
+    // Attach event listeners for the generated tiles
+    attachTileEvents();
+  }
+
+  function attachTileEvents() {
+    // Details button
+    document.querySelectorAll('.idea-tile .btn-outline').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const id = parseInt(btn.getAttribute('data-view'));
+        openSidePanel(id);
+      });
+    });
+
+    // Favorites icon
+    document.querySelectorAll('.fav-icon').forEach(icon => {
+      icon.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const id = parseInt(icon.getAttribute('data-id'));
+        if(favorites.includes(id)) {
+          favorites = favorites.filter(f => f !== id);
+        } else {
+          favorites.push(id);
+        }
+        localStorage.setItem('favorites', JSON.stringify(favorites));
+        renderCarousels();
+        renderDashboard();
+      });
+    });
+  }
+
+  // ----------------------------- SIDE PANEL -----------------------------
+  function openSidePanel(id) {
+    const idea = ideas.find(i => i.id === id);
+    if(!idea) return;
+    selectedIdea = idea;
+    const title = currentLang === 'en' ? idea.title_en : idea.title_ua;
+    document.getElementById('panelTitle').innerText = title;
+    
+    document.getElementById('tabOverview').innerHTML = `
+      <p><strong>${currentLang === 'en' ? 'Description' : 'Опис'}</strong><br>${currentLang === 'en' ? idea.desc_en : idea.desc_ua}</p>
+      <br>
+      <p><strong>${currentLang === 'en' ? 'Problem & Solution' : 'Проблема та рішення'}</strong><br>${currentLang === 'en' ? 'Market gap identified: inefficiency in current workflows. Solution leverages AI and decentralized trust.' : 'Виявлено ринковий розрив, рішення використовує ШІ.'}</p>
+      <br>
+      <p><strong>${currentLang === 'en' ? 'Monetization' : 'Монетизація'}</strong><br>B2B SaaS + Licensing model.</p>
+      <br>
+      <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 12px; display: flex; justify-content:space-between;">
+        <span><strong>Status:</strong> ${idea.status}</span>
+        <span><strong>Market:</strong> ${idea.marketPotential}</span>
+      </div>
+    `;
+    document.getElementById('tabMarket').innerHTML = `
+      <p><strong>TAM / SAM / SOM</strong><br>Global market $5.2B / $780M / $120M (est.)</p><br>
+      <p><strong>Trends:</strong> AI adoption, sustainability regulations, digital transformation.</p><br>
+      <p><strong>Competition:</strong> Moderate, differentiated by provenance transparency.</p>
+    `;
+    document.getElementById('tabProvenance').innerHTML = `
+      <div style="background: rgba(79, 70, 229, 0.1); border-left: 3px solid #4F46E5; padding: 1rem; margin-bottom:1rem; border-radius: 4px;">
+        <i class="fas fa-database"></i> <strong>KNOWLEDGE (ЗНАННЯ)</strong><br>
+        <div style="margin-top:0.5rem; font-size:0.9rem;">${currentLang === 'en' ? idea.knowledge_en : idea.knowledge_ua}</div>
+      </div>
+      <div style="background: rgba(167, 139, 250, 0.1); border-left: 3px solid #A78BFA; padding: 1rem; margin-bottom:1rem; border-radius: 4px;">
+        <i class="fas fa-brain"></i> <strong>DECISION (РІШЕННЯ)</strong><br>
+        <div style="margin-top:0.5rem; font-size:0.9rem;">${currentLang === 'en' ? idea.decision_en : idea.decision_ua}</div>
+      </div>
+      <div style="background: rgba(16, 185, 129, 0.1); border-left: 3px solid #10B981; padding: 1rem; border-radius: 4px;">
+        <i class="fas fa-chart-line"></i> <strong>OUTCOME (РЕЗУЛЬТАТ)</strong><br>
+        <div style="margin-top:0.5rem; font-size:0.9rem;">${currentLang === 'en' ? idea.outcome_en : idea.outcome_ua}</div>
+      </div>
+      <p style="margin-top:1.5rem; font-family:monospace; text-align:right; color:#9CA3AF;">confidence: ${idea.confidence}% · audit ready</p>
+    `;
+    document.getElementById('sidePanel').classList.add('open');
+  }
+
+  // ----------------------------- DASHBOARD -----------------------------
+  function renderDashboard() {
+    const total = ideas.length;
+    const avgConf = (ideas.reduce((a,b)=>a+b.confidence,0)/total).toFixed(1);
+    const catCounts = {};
+    categories.forEach(c => catCounts[c.id] = ideas.filter(i=>i.category===c.id).length);
+    const favCount = favorites.length;
+    
+    document.getElementById('analyticsStats').innerHTML = `
+      <div class="stat-card"><i class="fas fa-chart-pie" style="color:#A78BFA;"></i> ${currentLang==='en'?'Total ideas':'Всього ідей'} <br><strong style="font-size:1.5rem;">${total}</strong></div>
+      <div class="stat-card"><i class="fas fa-chart-line" style="color:#10B981;"></i> ${currentLang==='en'?'Avg Confidence':'Сер. Впевненість'} <br><strong style="font-size:1.5rem;">${avgConf}%</strong></div>
+      <div class="stat-card"><i class="fas fa-star" style="color:#F59E0B;"></i> ${currentLang==='en'?'Favorites':'Улюблені'} <br><strong style="font-size:1.5rem;">${favCount}</strong></div>
+      <div class="stat-card"><i class="fas fa-chart-simple" style="color:#3B82F6;"></i> ${currentLang==='en'?'Industries':'Індустрії'} <br><strong style="font-size:1.5rem;">5</strong></div>
+    `;
+    
+    const chartDiv = document.getElementById('categoryChart');
+    chartDiv.innerHTML = `<div style="display: flex; gap: 1rem; flex-wrap:wrap; justify-content:space-between; margin-top:1rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top:1.5rem;">` + 
+      categories.map(c => `
+        <div style="text-align:center; flex:1; min-width:100px;">
+          <i class="fas ${c.icon}" style="font-size:1.5rem; color:#6B7280; margin-bottom:0.5rem;"></i><br>
+          <strong style="font-size:0.85rem;">${currentLang==='en'?c.name_en:c.name_ua}</strong><br>
+          <span style="color:#A78BFA; font-weight:700;">${catCounts[c.id]}</span>
+        </div>
+      `).join('') + `</div>`;
+  }
+
+  function escapeHtml(str) { return str.replace(/[&<>]/g, function(m){if(m==='&') return '&amp;'; if(m==='<') return '&lt;'; if(m==='>') return '&gt;'; return m;}); }
+
+  // ----------------------------- EVENT LISTENERS -----------------------------
+  document.getElementById('searchInput').addEventListener('input', (e) => { searchQuery = e.target.value.toLowerCase(); renderCarousels(); });
+  document.getElementById('sortSelect').addEventListener('change', (e) => { currentSort = e.target.value; renderCarousels(); });
+  document.getElementById('closePanel').addEventListener('click', () => { document.getElementById('sidePanel').classList.remove('open'); });
+  
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      currentLang = btn.getAttribute('data-lang');
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      updateUIstrings();
+    });
+  });
+  
+  document.getElementById('exploreBtn').addEventListener('click', () => { document.getElementById('ideasContainer').scrollIntoView({behavior:'smooth'}); });
+  document.getElementById('requestBtn').addEventListener('click', () => { alert(currentLang === 'en' ? 'Request form (demo): hello@futurelab.com' : 'Форма запиту: hello@futurelab.com'); });
+  document.getElementById('contactBtn').addEventListener('click', () => alert('Contact: partnerships@100ideas.com'));
+
+  // tab switching panel
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const tabId = btn.getAttribute('data-tab');
+      document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+      if(tabId === 'overview') document.getElementById('tabOverview').classList.add('active');
+      if(tabId === 'market') document.getElementById('tabMarket').classList.add('active');
+      if(tabId === 'provenance') document.getElementById('tabProvenance').classList.add('active');
+    });
+  });
+
+  // INITIAL INIT
+  updateUIstrings();
+</script>
+</body>
+</html>
+
+
+```
